@@ -6,7 +6,7 @@ const connectDB = async () => {
   const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/hotel_booking';
   try {
     const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 2000,
+      serverSelectionTimeoutMS: 5000,
     });
     console.log(`[MongoDB] Connected to host: ${conn.connection.host}`);
   } catch (error) {
