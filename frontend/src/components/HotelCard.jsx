@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, MapPin, Sparkles, ArrowRight } from 'lucide-react';
+import { Star, MapPin, ArrowRight } from 'lucide-react';
 
 const HotelCard = ({ hotel }) => {
   const { _id, name, location, images, rating, numReviews, amenities, rooms } = hotel;
@@ -9,11 +9,22 @@ const HotelCard = ({ hotel }) => {
   const prices = rooms && rooms.length > 0 ? rooms.map((r) => r.pricePerNight) : [];
   const minPrice = prices.length > 0 ? Math.min(...prices) : null;
 
-  const defaultImage = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80';
+  const defaultImage = 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80';
   const displayImage = images && images.length > 0 ? images[0] : defaultImage;
 
   return (
-    <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <div
+      className="glass-card"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        backgroundColor: '#ffffff',
+        borderRadius: '16px',
+        border: '1px solid #e2e8f0',
+        boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+      }}
+    >
       {/* Hotel Image & Rating Overlay */}
       <div style={{ position: 'relative', width: '100%', height: '220px', overflow: 'hidden' }}>
         <img
@@ -25,28 +36,29 @@ const HotelCard = ({ hotel }) => {
             objectFit: 'cover',
             transition: 'transform 0.5s ease',
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
+          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
           onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1.0)')}
         />
         <div style={{
           position: 'absolute',
           top: '12px',
           right: '12px',
-          background: 'rgba(11, 15, 25, 0.75)',
-          backdropFilter: 'blur(10px)',
+          backgroundColor: 'rgba(255, 255, 255, 0.92)',
+          backdropFilter: 'blur(8px)',
           padding: '0.35rem 0.75rem',
-          borderRadius: 'var(--radius-full)',
+          borderRadius: '9999px',
           display: 'flex',
           alignItems: 'center',
           gap: '0.3rem',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
         }}>
-          <Star size={14} fill="#f59e0b" color="#f59e0b" />
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fff' }}>
+          <Star size={14} fill="#d97706" color="#d97706" />
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a' }}>
             {rating > 0 ? rating.toFixed(1) : 'New'}
           </span>
           {numReviews > 0 && (
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>({numReviews})</span>
+            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>({numReviews})</span>
           )}
         </div>
 
@@ -54,26 +66,28 @@ const HotelCard = ({ hotel }) => {
           position: 'absolute',
           bottom: '12px',
           left: '12px',
-          background: 'rgba(99, 102, 241, 0.85)',
-          backdropFilter: 'blur(10px)',
-          padding: '0.25rem 0.65rem',
-          borderRadius: 'var(--radius-sm)',
+          backgroundColor: '#0284c7',
+          color: '#ffffff',
+          padding: '0.3rem 0.75rem',
+          borderRadius: '8px',
           fontSize: '0.75rem',
-          fontWeight: 600,
-          color: '#fff',
+          fontWeight: 700,
           display: 'flex',
           alignItems: 'center',
           gap: '0.3rem',
+          boxShadow: '0 2px 8px rgba(2, 132, 199, 0.3)',
         }}>
-          <MapPin size={12} /> {location?.city || 'Luxury Resort'}, {location?.country || ''}
+          <MapPin size={12} /> {location?.city || 'Beachfront Resort'}, {location?.country || ''}
         </div>
       </div>
 
       {/* Hotel Content */}
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
         <div>
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', lineHeight: '1.3' }}>{name}</h3>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.4rem', color: '#0f172a', lineHeight: '1.3' }}>
+            {name}
+          </h3>
+          <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1rem' }}>
             {location?.address}
           </p>
 
@@ -85,18 +99,19 @@ const HotelCard = ({ hotel }) => {
                   key={idx}
                   style={{
                     fontSize: '0.75rem',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid var(--border-subtle)',
-                    padding: '0.2rem 0.5rem',
-                    borderRadius: '4px',
-                    color: 'var(--text-muted)',
+                    backgroundColor: '#f1f5f9',
+                    border: '1px solid #e2e8f0',
+                    padding: '0.25rem 0.6rem',
+                    borderRadius: '6px',
+                    color: '#475569',
+                    fontWeight: 500,
                   }}
                 >
                   {item}
                 </span>
               ))}
               {amenities.length > 3 && (
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)', alignSelf: 'center' }}>
+                <span style={{ fontSize: '0.75rem', color: '#94a3b8', alignSelf: 'center' }}>
                   +{amenities.length - 3} more
                 </span>
               )}
@@ -110,24 +125,40 @@ const HotelCard = ({ hotel }) => {
           alignItems: 'center',
           justifyContent: 'space-between',
           paddingTop: '1rem',
-          borderTop: '1px solid var(--border-subtle)',
+          borderTop: '1px solid #e2e8f0',
         }}>
           <div>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block' }}>Starting from</span>
+            <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>Starting from</span>
             {minPrice ? (
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.2rem' }}>
-                <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-heading)' }}>
+                <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--font-heading)' }}>
                   ${minPrice}
                 </span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>/ night</span>
+                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>/ night</span>
               </div>
             ) : (
-              <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Contact for pricing</span>
+              <span style={{ fontSize: '0.9rem', color: '#64748b' }}>Inquire for rates</span>
             )}
           </div>
 
-          <Link to={`/hotels/${_id}`} className="btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}>
-            View Details <ArrowRight size={16} />
+          <Link
+            to={`/hotels/${_id}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              backgroundColor: '#0284c7',
+              color: '#ffffff',
+              padding: '0.55rem 1.1rem',
+              borderRadius: '8px',
+              fontSize: '0.875rem',
+              fontWeight: 600,
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)',
+            }}
+          >
+            <span>Details</span>
+            <ArrowRight size={16} />
           </Link>
         </div>
       </div>

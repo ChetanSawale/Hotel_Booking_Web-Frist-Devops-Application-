@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, MapPin, Calendar, Users, SlidersHorizontal } from 'lucide-react';
+import { Search, MapPin, Calendar, Users } from 'lucide-react';
 
 const SearchBar = ({ initialCity = '', initialCheckIn = '', initialCheckOut = '', initialGuests = 1, onSearch = null }) => {
   const navigate = useNavigate();
@@ -34,29 +34,31 @@ const SearchBar = ({ initialCity = '', initialCheckIn = '', initialCheckOut = ''
         gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
         gap: '1rem',
         alignItems: 'end',
-        background: 'rgba(17, 24, 39, 0.85)',
-        boxShadow: '0 12px 40px rgba(0, 0, 0, 0.4)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
+        backgroundColor: '#ffffff',
+        boxShadow: '0 12px 35px -5px rgba(2, 132, 199, 0.12)',
+        border: '1px solid #e0f2fe',
+        borderRadius: '16px',
       }}
     >
       {/* Destination / City */}
       <div className="form-group" style={{ marginBottom: 0 }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#a5b4fc', fontWeight: 600 }}>
-          <MapPin size={16} /> Destination City
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0284c7', fontWeight: 700 }}>
+          <MapPin size={16} /> Destination / Beach
         </label>
         <input
           type="text"
           className="form-control"
-          placeholder="e.g. Paris, Malibu, Zermatt"
+          placeholder="e.g. Malibu, Bora Bora, Positano"
           value={city}
           onChange={(e) => setCity(e.target.value)}
+          style={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', color: '#0f172a' }}
         />
       </div>
 
       {/* Check-In Date */}
       <div className="form-group" style={{ marginBottom: 0 }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#a5b4fc', fontWeight: 600 }}>
-          <Calendar size={16} /> Check-In
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0284c7', fontWeight: 700 }}>
+          <Calendar size={16} /> Check-In Date
         </label>
         <input
           type="date"
@@ -64,13 +66,14 @@ const SearchBar = ({ initialCity = '', initialCheckIn = '', initialCheckOut = ''
           value={checkIn}
           min={new Date().toISOString().split('T')[0]}
           onChange={(e) => setCheckIn(e.target.value)}
+          style={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', color: '#0f172a' }}
         />
       </div>
 
       {/* Check-Out Date */}
       <div className="form-group" style={{ marginBottom: 0 }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#a5b4fc', fontWeight: 600 }}>
-          <Calendar size={16} /> Check-Out
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0284c7', fontWeight: 700 }}>
+          <Calendar size={16} /> Check-Out Date
         </label>
         <input
           type="date"
@@ -78,18 +81,20 @@ const SearchBar = ({ initialCity = '', initialCheckIn = '', initialCheckOut = ''
           value={checkOut}
           min={checkIn || new Date().toISOString().split('T')[0]}
           onChange={(e) => setCheckOut(e.target.value)}
+          style={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', color: '#0f172a' }}
         />
       </div>
 
       {/* Guests */}
       <div className="form-group" style={{ marginBottom: 0 }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#a5b4fc', fontWeight: 600 }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0284c7', fontWeight: 700 }}>
           <Users size={16} /> Guests
         </label>
         <select
           className="form-control"
           value={guests}
           onChange={(e) => setGuests(Number(e.target.value))}
+          style={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', color: '#0f172a' }}
         >
           <option value={1}>1 Guest</option>
           <option value={2}>2 Guests</option>
@@ -109,9 +114,12 @@ const SearchBar = ({ initialCity = '', initialCheckIn = '', initialCheckOut = ''
             height: '46px',
             justifyContent: 'center',
             fontSize: '1rem',
+            backgroundColor: '#0284c7',
+            borderRadius: '10px',
+            boxShadow: '0 4px 14px rgba(2, 132, 199, 0.3)',
           }}
         >
-          <Search size={18} /> Search Hotels
+          <Search size={18} /> Search Resorts
         </button>
       </div>
     </form>

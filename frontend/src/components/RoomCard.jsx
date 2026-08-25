@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, Bed, Check, Sparkles, Calendar, DollarSign } from 'lucide-react';
+import { Users, Bed, Check, Calendar } from 'lucide-react';
 
 const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
   const navigate = useNavigate();
@@ -19,15 +19,22 @@ const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
   };
 
   return (
-    <div className="glass-card" style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-      gap: '1.5rem',
-      padding: '1.25rem',
-      alignItems: 'center',
-    }}>
+    <div
+      className="glass-card"
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+        gap: '1.5rem',
+        padding: '1.25rem',
+        alignItems: 'center',
+        backgroundColor: '#ffffff',
+        borderRadius: '16px',
+        border: '1px solid #e2e8f0',
+        boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+      }}
+    >
       {/* Room Image */}
-      <div style={{ position: 'relative', height: '180px', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', height: '190px', borderRadius: '12px', overflow: 'hidden' }}>
         <img
           src={displayImage}
           alt={roomNumber}
@@ -37,13 +44,14 @@ const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
           position: 'absolute',
           top: '10px',
           left: '10px',
-          background: 'rgba(11, 15, 25, 0.8)',
+          backgroundColor: 'rgba(255, 255, 255, 0.92)',
           backdropFilter: 'blur(8px)',
-          padding: '0.2rem 0.6rem',
-          borderRadius: 'var(--radius-full)',
+          padding: '0.25rem 0.65rem',
+          borderRadius: '9999px',
           fontSize: '0.75rem',
           fontWeight: 700,
-          color: '#a5b4fc',
+          color: '#0284c7',
+          border: '1px solid #e2e8f0',
         }}>
           {roomType}
         </div>
@@ -52,25 +60,25 @@ const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
       {/* Room Overview */}
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
-          <h4 style={{ fontSize: '1.15rem' }}>{roomNumber}</h4>
+          <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>{roomNumber}</h4>
           <span className={`badge ${isAvailable ? 'badge-success' : 'badge-danger'}`}>
-            {isAvailable ? 'Available' : 'Unavailable'}
+            {isAvailable ? 'Available' : 'Booked'}
           </span>
         </div>
 
-        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.8rem', lineHeight: '1.4' }}>
-          {description || `${roomType} accommodation with high-end luxury amenities and premium furnishings.`}
+        <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '0.8rem', lineHeight: '1.5' }}>
+          {description || `${roomType} ocean suite featuring private balcony and luxury resort amenities.`}
         </p>
 
         {/* Room Specs */}
-        <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <Users size={16} color="var(--accent-primary)" />
+        <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.85rem', color: '#475569', marginBottom: '0.8rem', fontWeight: 500 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <Users size={16} color="#0284c7" />
             <span>Max {capacity} Guests</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <Bed size={16} color="var(--accent-primary)" />
-            <span>{roomType} Bedding</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <Bed size={16} color="#0284c7" />
+            <span>{roomType} Setup</span>
           </div>
         </div>
 
@@ -84,14 +92,16 @@ const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
                   fontSize: '0.75rem',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.2rem',
-                  color: '#d1d5db',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  padding: '0.15rem 0.5rem',
-                  borderRadius: '4px',
+                  gap: '0.25rem',
+                  color: '#475569',
+                  backgroundColor: '#f1f5f9',
+                  border: '1px solid #e2e8f0',
+                  padding: '0.15rem 0.55rem',
+                  borderRadius: '6px',
+                  fontWeight: 500,
                 }}
               >
-                <Check size={12} color="#10b981" /> {item}
+                <Check size={12} color="#16a34a" /> {item}
               </span>
             ))}
           </div>
@@ -104,14 +114,14 @@ const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
         flexDirection: 'column',
         alignItems: 'flex-end',
         justifyContent: 'center',
-        borderLeft: '1px solid var(--border-subtle)',
+        borderLeft: '1px solid #e2e8f0',
         paddingLeft: '1.5rem',
       }}>
         <div style={{ textAlign: 'right', marginBottom: '1rem' }}>
-          <span style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-heading)' }}>
+          <span style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--font-heading)' }}>
             ${pricePerNight}
           </span>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'block' }}>per night</span>
+          <span style={{ fontSize: '0.85rem', color: '#64748b', display: 'block' }}>per night</span>
         </div>
 
         <button
@@ -121,8 +131,11 @@ const RoomCard = ({ room, checkIn = '', checkOut = '', guests = 1 }) => {
           style={{
             width: '100%',
             justifyContent: 'center',
-            opacity: isAvailable ? 1 : 0.5,
+            backgroundColor: isAvailable ? '#0284c7' : '#94a3b8',
+            borderRadius: '10px',
+            opacity: isAvailable ? 1 : 0.6,
             cursor: isAvailable ? 'pointer' : 'not-allowed',
+            padding: '0.65rem 1.25rem',
           }}
         >
           <Calendar size={16} /> Reserve Room

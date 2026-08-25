@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import Home from './pages/Home';
+import Experiences from './pages/Experiences';
 import Hotels from './pages/Hotels';
 import HotelDetails from './pages/HotelDetails';
 import Booking from './pages/Booking';
@@ -19,11 +20,12 @@ const App = () => {
   return (
     <Router>
       <AuthProvider>
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#f8fafc' }}>
           <Navbar />
           <main style={{ flexGrow: 1 }}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/experiences" element={<Experiences />} />
               <Route path="/hotels" element={<Hotels />} />
               <Route path="/hotels/:id" element={<HotelDetails />} />
               <Route

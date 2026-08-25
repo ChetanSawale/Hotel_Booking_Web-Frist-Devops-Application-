@@ -36,60 +36,12 @@ const seedData = async () => {
       role: 'user',
     });
 
-    console.log('[Seeder] Creating luxury hotels and rooms...');
+    console.log('[Seeder] Creating beachfront luxury resorts and rooms...');
 
-    // Hotel 1: Grand Plaza Resort
+    // Hotel 1: Azure Horizon Oceanfront Resort
     const hotel1 = await Hotel.create({
-      name: 'Grand Plaza Resort & Spa',
-      description: 'Experience unparalleled luxury in the heart of Paris. Featuring panoramic skyline views, world-class Michelin star dining, heated rooftop infinity pools, and holistic spa treatments.',
-      location: {
-        city: 'Paris',
-        state: 'Île-de-France',
-        country: 'France',
-        address: '15 Avenue Montaigne, 75008 Paris',
-      },
-      images: [
-        'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80'
-      ],
-      amenities: ['Free High-Speed Wi-Fi', 'Infinity Pool', 'Spa & Wellness', 'Michelin Restaurant', '24/7 Concierge', 'Valet Parking', 'Airport Shuttle'],
-      rating: 4.9,
-      numReviews: 12,
-      rooms: [],
-    });
-
-    const room1_1 = await Room.create({
-      hotelId: hotel1._id,
-      roomNumber: 'Suite 101',
-      roomType: 'Suite',
-      pricePerNight: 450,
-      capacity: 2,
-      description: 'Opulent Penthouse Suite featuring a private balcony overlooking the Eiffel Tower, king-sized plush mattress, and marble bathroom.',
-      amenities: ['Eiffel Tower View', 'King Bed', 'Marble Bathroom', 'Mini Bar', 'Espresso Machine', 'Smart TV'],
-      images: ['https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1000&q=80'],
-      isAvailable: true,
-    });
-
-    const room1_2 = await Room.create({
-      hotelId: hotel1._id,
-      roomNumber: 'Deluxe 204',
-      roomType: 'Deluxe',
-      pricePerNight: 280,
-      capacity: 2,
-      description: 'Elegantly furnished Deluxe room with French floor-to-ceiling windows, working desk, and designer bath products.',
-      amenities: ['City View', 'Queen Bed', 'Walk-in Shower', 'High-Speed Wi-Fi', 'Safe'],
-      images: ['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80'],
-      isAvailable: true,
-    });
-
-    hotel1.rooms = [room1_1._id, room1_2._id];
-    await hotel1.save();
-
-    // Hotel 2: Azure Ocean Front Sanctuary
-    const hotel2 = await Hotel.create({
-      name: 'Azure Ocean Front Sanctuary',
-      description: 'Nestled along pristine white sandy beaches in Malibu, Azure Sanctuary delivers private villa accommodations, overwater cabanas, private yacht charters, and sunset lounge access.',
+      name: 'Azure Horizon Oceanfront Resort & Spa',
+      description: 'Experience pure coastal bliss along Malibu’s golden shores. Featuring overwater cabanas, an open beachfront cocktail bar, live acoustic music lounge, infinite turquoise ocean views, and holistic seaside spa treatments.',
       location: {
         city: 'Malibu',
         state: 'California',
@@ -98,34 +50,98 @@ const seedData = async () => {
       },
       images: [
         'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80'
       ],
-      amenities: ['Private Beach', 'Oceanfront Dining', 'Helipad', 'Cocktail Lounge', 'Surfing Lessons', 'Fitness Center'],
-      rating: 4.8,
-      numReviews: 8,
+      amenities: [
+        'Private Sandy Beach',
+        'Beachfront Open Bar',
+        'Vinyl Music Lounge',
+        'Infinity Ocean Pool',
+        'Overwater Spa',
+        'Sunset Yacht Cruise',
+        '24/7 Butler Service'
+      ],
+      rating: 4.9,
+      numReviews: 24,
+      rooms: [],
+    });
+
+    const room1_1 = await Room.create({
+      hotelId: hotel1._id,
+      roomNumber: 'Villa 101',
+      roomType: 'Suite',
+      pricePerNight: 550,
+      capacity: 2,
+      description: 'Opulent Oceanfront Villa featuring a private plunge pool, teakwood balcony overlooking the Pacific ocean waves, marble bathroom with rainfall shower, and 24/7 butler service.',
+      amenities: ['Panoramic Ocean View', 'Private Plunge Pool', 'King Bed', 'Marble Spa Bath', 'Beach Lounge Access', 'Mini Bar'],
+      images: ['https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1000&q=80'],
+      isAvailable: true,
+    });
+
+    const room1_2 = await Room.create({
+      hotelId: hotel1._id,
+      roomNumber: 'Bungalow 204',
+      roomType: 'Deluxe',
+      pricePerNight: 340,
+      capacity: 2,
+      description: 'Serene beach bungalow with floor-to-ceiling glass doors opening directly onto soft sands, hammocks, and open-air rainfall shower.',
+      amenities: ['Direct Beach Access', 'Ocean Breeze Patio', 'Queen Bed', 'Outdoor Shower', 'High-Speed Wi-Fi'],
+      images: ['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80'],
+      isAvailable: true,
+    });
+
+    hotel1.rooms = [room1_1._id, room1_2._id];
+    await hotel1.save();
+
+    // Hotel 2: Coral Lagoon Overwater Sanctuary
+    const hotel2 = await Hotel.create({
+      name: 'Coral Lagoon Overwater Sanctuary',
+      description: 'Nestled over crystal turquoise lagoons in Bora Bora. Walk out from your private glass-floor overwater villa into coral reef waters, enjoy beachfront fire pit music nights, open rum bars, and sunset cruises.',
+      location: {
+        city: 'Bora Bora',
+        state: 'Leeward Islands',
+        country: 'French Polynesia',
+        address: 'Motu Tevairoa, Bora Bora 98730',
+      },
+      images: [
+        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80'
+      ],
+      amenities: [
+        'Overwater Glass-Floor Villas',
+        'Beachside Open Bar & Grill',
+        'Scuba Diving & Snorkeling',
+        'Sunset Catamaran',
+        'Lagoon Infinity Pool',
+        'Acoustic Music Cabana'
+      ],
+      rating: 5.0,
+      numReviews: 18,
       rooms: [],
     });
 
     const room2_1 = await Room.create({
       hotelId: hotel2._id,
-      roomNumber: 'Villa 05',
-      roomType: 'Family',
-      pricePerNight: 620,
+      roomNumber: 'Overwater Villa 08',
+      roomType: 'Suite',
+      pricePerNight: 720,
       capacity: 4,
-      description: 'Exclusive beachfront family villa with plunge pool, direct ocean access, two master bedrooms, and personal butler service.',
-      amenities: ['Private Plunge Pool', 'Oceanfront Terrace', '2 Master Bedrooms', 'Butler Service', 'Outdoor Shower'],
+      description: 'Luxury overwater bungalow with glass floor viewing panel, direct ocean ladder into coral lagoon, private sun terrace, and outdoor infinity soaking tub.',
+      amenities: ['Glass Viewing Floor', 'Private Sun Deck', 'Lagoon Ladder', 'Infinity Soaking Tub', 'Complimentary Champagne'],
       images: ['https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80'],
       isAvailable: true,
     });
 
     const room2_2 = await Room.create({
       hotelId: hotel2._id,
-      roomNumber: 'Suite 302',
-      roomType: 'Double',
-      pricePerNight: 340,
-      capacity: 2,
-      description: 'Serene coastal double room featuring teakwood furnishings, ocean breeze terrace, and rainfall shower.',
-      amenities: ['Ocean View', 'Double Beds', 'Private Patio', 'Mini Fridge'],
+      roomNumber: 'Beach Haven 14',
+      roomType: 'Family',
+      pricePerNight: 480,
+      capacity: 4,
+      description: 'Spacious tropical beach villa surrounded by palm gardens and private beach access. Ideal for families and group luxury getaways.',
+      amenities: ['Palm Garden Patio', 'Direct Beach Access', '2 Master Bedrooms', 'Outdoor Barbecue', 'Kayaks & Boards'],
       images: ['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=80'],
       isAvailable: true,
     });
@@ -133,34 +149,40 @@ const seedData = async () => {
     hotel2.rooms = [room2_1._id, room2_2._id];
     await hotel2.save();
 
-    // Hotel 3: Alpine Heritage Lodge
+    // Hotel 3: Amalfi Cliffside Beach Club & Resort
     const hotel3 = await Hotel.create({
-      name: 'Alpine Heritage Lodge & Spa',
-      description: 'Tucked away in the snow-capped Swiss Alps of Zermatt, offering ski-in/ski-out access, cozy fireplace lounges, gourmet fondue dining, and geothermal thermal baths.',
+      name: 'Amalfi Cliffside Beach Club & Hotel',
+      description: 'Perched on coastal cliffs of Positano overlooking the Tyrrhenian Sea. Featuring a private beach club, clifftop open cocktail bar, oceanfront music lounge, and Mediterranean seafood dining.',
       location: {
-        city: 'Zermatt',
-        state: 'Valais',
-        country: 'Switzerland',
-        address: 'Bahnhofstrasse 42, 3920 Zermatt',
+        city: 'Positano',
+        state: 'Amalfi Coast',
+        country: 'Italy',
+        address: 'Via Cristoforo Colombo 30, 84017 Positano',
       },
       images: [
-        'https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=1200&q=80'
       ],
-      amenities: ['Ski-in / Ski-out', 'Thermal Baths', 'Stone Fireplace', 'Wine Cellar', 'Sauna', 'Free Breakfast'],
-      rating: 4.7,
-      numReviews: 15,
+      amenities: [
+        'Cliffside Private Beach Club',
+        'Sunset Aperitivo Open Bar',
+        'Vinyl & Jazz Music Room',
+        'Sea View Infinity Pool',
+        'Yacht Charters'
+      ],
+      rating: 4.8,
+      numReviews: 31,
       rooms: [],
     });
 
     const room3_1 = await Room.create({
       hotelId: hotel3._id,
-      roomNumber: 'Chalet 12',
+      roomNumber: 'Cliff Suite 03',
       roomType: 'Deluxe',
-      pricePerNight: 390,
+      pricePerNight: 490,
       capacity: 2,
-      description: 'Rustic luxury alpine room with timber wood walls, stone fireplace, and Matterhorn mountain views.',
-      amenities: ['Matterhorn View', 'Fireplace', 'Heated Floors', 'Ski Locker'],
+      description: 'Elegant Mediterranean suite carved into the coastline cliff face with panoramic terrace overlooking the blue ocean waters.',
+      amenities: ['Cliffside Sea Terrace', 'King Bed', 'Jacuzzi Spa', 'Aperitivo Bar'],
       images: ['https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1000&q=80'],
       isAvailable: true,
     });
@@ -182,8 +204,8 @@ const seedData = async () => {
       checkOutDate: pastCheckOut,
       guests: 2,
       numberOfNights: 3,
-      pricePerNight: 450,
-      totalPrice: 1350,
+      pricePerNight: 550,
+      totalPrice: 1650,
       status: 'completed',
       paymentStatus: 'paid',
     });
@@ -193,7 +215,7 @@ const seedData = async () => {
       hotelId: hotel1._id,
       bookingId: completedBooking._id,
       rating: 5,
-      comment: 'An absolutely breathtaking stay! The Eiffel tower view from Suite 101 exceeded every expectation. Flawless service!',
+      comment: 'Unbelievable ocean getaway! The beachfront open bar and music lounge created unforgettable memories. We cannot wait to return!',
     });
 
     console.log('[Seeder] Data seeding completed successfully!');

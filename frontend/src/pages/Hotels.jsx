@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import api from '../services/api';
 import HotelCard from '../components/HotelCard';
 import SearchBar from '../components/SearchBar';
-import { Filter, Star, MapPin, RefreshCw, Sparkles, Building2 } from 'lucide-react';
+import { Filter, RefreshCw, Building2, Palmtree } from 'lucide-react';
 
 const Hotels = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -18,7 +18,14 @@ const Hotels = () => {
   const [maxPriceFilter, setMaxPriceFilter] = useState(1000);
   const [selectedAmenities, setSelectedAmenities] = useState([]);
 
-  const amenityOptions = ['Free High-Speed Wi-Fi', 'Infinity Pool', 'Spa & Wellness', 'Michelin Restaurant', 'Ski-in / Ski-out', 'Private Beach'];
+  const amenityOptions = [
+    'Private Sandy Beach',
+    'Beachfront Open Bar',
+    'Vinyl Music Lounge',
+    'Infinity Ocean Pool',
+    'Overwater Spa',
+    'Sunset Yacht Cruise',
+  ];
 
   const fetchHotels = async () => {
     setLoading(true);
@@ -47,6 +54,7 @@ const Hotels = () => {
   };
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     setCityFilter(searchParams.get('city') || '');
     fetchHotels();
   }, [searchParams, roomTypeFilter, minRatingFilter, maxPriceFilter, selectedAmenities]);
@@ -67,152 +75,200 @@ const Hotels = () => {
   };
 
   return (
-    <div className="container" style={{ padding: '3rem 1.5rem' }}>
-      <div style={{ marginBottom: '2.5rem' }}>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Explore Luxury Hotels</h1>
-        <p style={{ color: 'var(--text-muted)' }}>
-          Browse premium hotel accommodations with live date availability and verified reviews
-        </p>
-      </div>
-
-      {/* Top Search Bar */}
-      <div style={{ marginBottom: '2.5rem' }}>
-        <SearchBar
-          initialCity={searchParams.get('city') || ''}
-          initialCheckIn={searchParams.get('checkIn') || ''}
-          initialCheckOut={searchParams.get('checkOut') || ''}
-          initialGuests={Number(searchParams.get('guests')) || 1}
-        />
-      </div>
-
-      {/* Grid Layout: Filter Sidebar + Hotel Results */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'minmax(260px, 300px) 1fr',
-        gap: '2rem',
-        alignItems: 'start',
-      }}>
-        {/* Filter Sidebar */}
-        <aside className="glass-panel" style={{ padding: '1.5rem', position: 'sticky', top: '90px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '1rem' }}>
-            <h3 style={{ fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Filter size={18} color="var(--accent-primary)" /> Filters
-            </h3>
-            <button
-              onClick={handleResetFilters}
-              style={{ background: 'none', color: 'var(--text-muted)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
-            >
-              <RefreshCw size={14} /> Reset
-            </button>
+    <div className="theme-hotels" style={{ backgroundColor: '#f0fdf4', minHeight: '100vh', padding: '3rem 0' }}>
+      <div className="container">
+        {/* Header */}
+        <div style={{ marginBottom: '2.5rem' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              color: '#0d9488',
+              fontWeight: 700,
+              fontSize: '0.85rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              marginBottom: '0.5rem',
+            }}
+          >
+            <Palmtree size={18} />
+            <span>Curated Coastal Destinations</span>
           </div>
+          <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem' }}>
+            Beachfront Resorts & Luxury Villas
+          </h1>
+          <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
+            Browse luxury overwater bungalows, oceanfront suites, and coastal sanctuaries with live availability.
+          </p>
+        </div>
 
-          {/* Room Type Filter */}
-          <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-            <label>Room Category</label>
-            <select
-              className="form-control"
-              value={roomTypeFilter}
-              onChange={(e) => setRoomTypeFilter(e.target.value)}
-            >
-              <option value="">All Categories</option>
-              <option value="Single">Single Room</option>
-              <option value="Double">Double Room</option>
-              <option value="Deluxe">Deluxe Room</option>
-              <option value="Suite">Suite</option>
-              <option value="Family">Family Villa</option>
-            </select>
-          </div>
+        {/* Top Search Bar */}
+        <div style={{ marginBottom: '2.5rem' }}>
+          <SearchBar
+            initialCity={searchParams.get('city') || ''}
+            initialCheckIn={searchParams.get('checkIn') || ''}
+            initialCheckOut={searchParams.get('checkOut') || ''}
+            initialGuests={Number(searchParams.get('guests')) || 1}
+          />
+        </div>
 
-          {/* Min Rating Filter */}
-          <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-            <label>Minimum Star Rating</label>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              {[0, 3, 4, 4.5].map((star) => (
-                <button
-                  key={star}
-                  onClick={() => setMinRatingFilter(star)}
-                  style={{
-                    flex: 1,
-                    padding: '0.4rem',
-                    borderRadius: 'var(--radius-sm)',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    background: minRatingFilter === star ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                    color: minRatingFilter === star ? '#fff' : 'var(--text-muted)',
-                    border: '1px solid var(--border-subtle)',
-                  }}
-                >
-                  {star === 0 ? 'Any' : `${star}+ ★`}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Max Price Range Slider */}
-          <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem' }}>
-              <label>Max Nightly Rate</label>
-              <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--accent-primary)' }}>${maxPriceFilter}</span>
-            </div>
-            <input
-              type="range"
-              min="100"
-              max="1000"
-              step="50"
-              value={maxPriceFilter}
-              onChange={(e) => setMaxPriceFilter(Number(e.target.value))}
-              style={{ width: '100%', accentColor: 'var(--accent-primary)' }}
-            />
-          </div>
-
-          {/* Amenities Checkboxes */}
-          <div className="form-group">
-            <label style={{ marginBottom: '0.6rem' }}>Amenities</label>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {amenityOptions.map((amenity) => (
-                <label key={amenity} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={selectedAmenities.includes(amenity)}
-                    onChange={() => toggleAmenity(amenity)}
-                    style={{ accentColor: 'var(--accent-primary)' }}
-                  />
-                  {amenity}
-                </label>
-              ))}
-            </div>
-          </div>
-        </aside>
-
-        {/* Hotel Cards Grid */}
-        <main>
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
-              Searching luxury hotels...
-            </div>
-          ) : hotels.length === 0 ? (
-            <div className="glass-panel" style={{ textAlign: 'center', padding: '4rem' }}>
-              <Building2 size={48} color="var(--text-muted)" style={{ marginBottom: '1rem' }} />
-              <h3>No Hotels Found</h3>
-              <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-                Try adjusting your search criteria or resetting filters.
-              </p>
-              <button onClick={handleResetFilters} className="btn-secondary" style={{ marginTop: '1.5rem' }}>
-                Reset All Filters
+        {/* Grid Layout: Filter Sidebar + Hotel Results */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(260px, 300px) 1fr',
+          gap: '2rem',
+          alignItems: 'start',
+        }}>
+          {/* Filter Sidebar */}
+          <aside
+            className="glass-panel"
+            style={{
+              padding: '1.5rem',
+              position: 'sticky',
+              top: '90px',
+              backgroundColor: '#ffffff',
+              borderRadius: '16px',
+              border: '1px solid #ccfbf1',
+              boxShadow: '0 4px 20px -2px rgba(13, 148, 136, 0.08)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Filter size={18} color="#0d9488" /> Filters
+              </h3>
+              <button
+                onClick={handleResetFilters}
+                style={{ background: 'none', color: '#64748b', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.2rem', cursor: 'pointer' }}
+              >
+                <RefreshCw size={14} /> Reset
               </button>
             </div>
-          ) : (
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-              gap: '1.5rem',
-            }}>
-              {hotels.map((hotel) => (
-                <HotelCard key={hotel._id} hotel={hotel} />
-              ))}
+
+            {/* Room Type Filter */}
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <label style={{ fontWeight: 600, color: '#0f172a' }}>Villa & Suite Category</label>
+              <select
+                className="form-control"
+                value={roomTypeFilter}
+                onChange={(e) => setRoomTypeFilter(e.target.value)}
+                style={{ borderColor: '#cbd5e1', backgroundColor: '#ffffff' }}
+              >
+                <option value="">All Categories</option>
+                <option value="Single">Single Ocean Room</option>
+                <option value="Double">Double Beach Suite</option>
+                <option value="Deluxe">Deluxe Overwater Bungalow</option>
+                <option value="Suite">Penthouse Suite</option>
+                <option value="Family">Family Beach Villa</option>
+              </select>
             </div>
-          )}
-        </main>
+
+            {/* Min Rating Filter */}
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <label style={{ fontWeight: 600, color: '#0f172a' }}>Minimum Rating</label>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                {[0, 3, 4, 4.5].map((star) => (
+                  <button
+                    key={star}
+                    onClick={() => setMinRatingFilter(star)}
+                    style={{
+                      flex: 1,
+                      padding: '0.4rem',
+                      borderRadius: '8px',
+                      fontSize: '0.85rem',
+                      fontWeight: 600,
+                      backgroundColor: minRatingFilter === star ? '#0d9488' : '#ffffff',
+                      color: minRatingFilter === star ? '#ffffff' : '#475569',
+                      border: '1px solid',
+                      borderColor: minRatingFilter === star ? '#0d9488' : '#cbd5e1',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {star === 0 ? 'Any' : `${star}+ ★`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Max Price Range Slider */}
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem' }}>
+                <label style={{ fontWeight: 600, color: '#0f172a' }}>Max Nightly Rate</label>
+                <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0d9488' }}>${maxPriceFilter}</span>
+              </div>
+              <input
+                type="range"
+                min="100"
+                max="1000"
+                step="50"
+                value={maxPriceFilter}
+                onChange={(e) => setMaxPriceFilter(Number(e.target.value))}
+                style={{ width: '100%', accentColor: '#0d9488' }}
+              />
+            </div>
+
+            {/* Amenities Checkboxes */}
+            <div className="form-group">
+              <label style={{ marginBottom: '0.6rem', fontWeight: 600, color: '#0f172a' }}>Resort Amenities</label>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {amenityOptions.map((amenity) => (
+                  <label key={amenity} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#475569', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={selectedAmenities.includes(amenity)}
+                      onChange={() => toggleAmenity(amenity)}
+                      style={{ accentColor: '#0d9488' }}
+                    />
+                    {amenity}
+                  </label>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          {/* Hotel Cards Grid */}
+          <main>
+            {loading ? (
+              <div style={{ textAlign: 'center', padding: '4rem', color: '#64748b', fontSize: '1.1rem' }}>
+                Searching beachfront resorts...
+              </div>
+            ) : hotels.length === 0 ? (
+              <div
+                className="glass-panel"
+                style={{
+                  textAlign: 'center',
+                  padding: '4rem',
+                  backgroundColor: '#ffffff',
+                  borderRadius: '16px',
+                  border: '1px solid #ccfbf1',
+                }}
+              >
+                <Building2 size={48} color="#94a3b8" style={{ marginBottom: '1rem' }} />
+                <h3 style={{ color: '#0f172a' }}>No Resorts Found</h3>
+                <p style={{ color: '#64748b', marginTop: '0.5rem' }}>
+                  Try adjusting your destination city or resetting filters.
+                </p>
+                <button
+                  onClick={handleResetFilters}
+                  className="btn-secondary"
+                  style={{ marginTop: '1.5rem', borderRadius: '10px' }}
+                >
+                  Reset All Filters
+                </button>
+              </div>
+            ) : (
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gap: '1.5rem',
+              }}>
+                {hotels.map((hotel) => (
+                  <HotelCard key={hotel._id} hotel={hotel} />
+                ))}
+              </div>
+            )}
+          </main>
+        </div>
       </div>
     </div>
   );
